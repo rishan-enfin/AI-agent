@@ -1,0 +1,173 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-rm-border;
+  }
+  body {
+    @apply bg-rm-bg text-rm-text antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply rounded-full bg-rm-textDim/20;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-rm-textDim/40;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply border border-rm-border bg-white shadow-card;
+  }
+  .glass-hover {
+    @apply transition-all duration-200 hover:shadow-card-hover;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rm-primary px-5 py-2.5
+      text-sm font-semibold text-white
+      transition-all duration-200 hover:bg-rm-primaryHover
+      active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-rm-border bg-white px-5 py-2.5
+      text-sm font-medium text-rm-text
+      transition-all duration-200 hover:bg-rm-bgAlt
+      active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-rm-danger px-5 py-2.5
+      text-sm font-semibold text-white
+      transition-all duration-200 hover:bg-rm-dangerHover
+      active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2
+      text-sm font-medium text-rm-textMuted
+      transition-all duration-200 hover:bg-rm-bgAlt hover:text-rm-text;
+  }
+
+  .input-field {
+    @apply w-full rounded-xl border border-rm-border bg-white px-4 py-2.5 text-sm text-rm-text
+      placeholder-rm-textDim
+      transition-all duration-200
+      focus:border-rm-primary/40 focus:outline-none focus:ring-2 focus:ring-rm-primary/10;
+  }
+
+  .card {
+    @apply rounded-2xl border border-rm-border bg-white p-6 shadow-card transition-all duration-200 hover:shadow-card-hover;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full bg-rm-primaryMuted px-2.5 py-0.5 text-xs font-medium text-rm-primary;
+  }
+  .badge-success {
+    @apply inline-flex items-center rounded-full bg-rm-successMuted px-2.5 py-0.5 text-xs font-medium text-rm-success;
+  }
+  .badge-warning {
+    @apply inline-flex items-center rounded-full bg-rm-accentMuted px-2.5 py-0.5 text-xs font-medium text-rm-accent;
+  }
+  .badge-danger {
+    @apply inline-flex items-center rounded-full bg-rm-dangerMuted px-2.5 py-0.5 text-xs font-medium text-rm-danger;
+  }
+
+  .modal-overlay {
+    @apply fixed inset-0 z-50 flex items-center justify-center bg-black/20 p-4 backdrop-blur-sm animate-fade-in;
+  }
+  .modal-panel {
+    @apply w-full max-w-lg rounded-2xl border border-rm-border bg-white p-6 shadow-modal animate-scale-in;
+  }
+
+  .skeleton {
+    @apply animate-shimmer rounded-lg;
+    background: linear-gradient(90deg, #f3f4f6 25%, #e5e7eb 50%, #f3f4f6 75%);
+    background-size: 200% 100%;
+  }
+
+  .progress-bar {
+    @apply h-2 overflow-hidden rounded-full bg-rm-bgAlt;
+  }
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-700 ease-out;
+  }
+
+  .chat-markdown {
+    @apply text-sm leading-relaxed;
+  }
+  .chat-markdown p {
+    @apply mb-2 last:mb-0;
+  }
+  .chat-markdown strong {
+    @apply font-semibold;
+  }
+  .chat-markdown em {
+    @apply italic;
+  }
+  .chat-markdown h1,
+  .chat-markdown h2,
+  .chat-markdown h3 {
+    @apply mt-3 mb-1.5 font-bold first:mt-0;
+  }
+  .chat-markdown h1 { @apply text-base; }
+  .chat-markdown h2 { @apply text-sm; }
+  .chat-markdown h3 { @apply text-sm; }
+  .chat-markdown ul {
+    @apply my-2 ml-4 list-disc space-y-1;
+  }
+  .chat-markdown ol {
+    @apply my-2 ml-4 list-decimal space-y-1;
+  }
+  .chat-markdown li {
+    @apply pl-0.5;
+  }
+  .chat-markdown li > p {
+    @apply mb-0;
+  }
+  .chat-markdown code {
+    @apply rounded-md bg-black/5 px-1.5 py-0.5 font-mono text-xs;
+  }
+  .chat-markdown pre {
+    @apply my-2 overflow-x-auto rounded-xl bg-gray-900 p-3 text-xs;
+  }
+  .chat-markdown pre code {
+    @apply bg-transparent p-0 text-gray-100;
+  }
+  .chat-markdown a {
+    @apply font-medium text-rm-primary underline decoration-rm-primary/30 underline-offset-2 hover:decoration-rm-primary;
+  }
+  .chat-markdown blockquote {
+    @apply my-2 border-l-2 border-rm-primary/30 pl-3 italic text-rm-textMuted;
+  }
+  .chat-markdown hr {
+    @apply my-3 border-rm-border;
+  }
+  .chat-markdown table {
+    @apply my-2 w-full text-left text-xs;
+  }
+  .chat-markdown thead th {
+    @apply border-b border-rm-border pb-1.5 font-semibold;
+  }
+  .chat-markdown tbody td {
+    @apply border-b border-rm-border/50 py-1.5;
+  }
+
+  .chat-markdown-user strong { @apply font-semibold text-white; }
+  .chat-markdown-user a { @apply text-white underline decoration-white/40; }
+  .chat-markdown-user code { @apply bg-white/15; }
+  .chat-markdown-user pre { @apply bg-black/20; }
+  .chat-markdown-user pre code { @apply bg-transparent text-white/90; }
+  .chat-markdown-user blockquote { @apply border-white/30 text-white/80; }
+  .chat-markdown-user thead th { @apply border-white/20; }
+  .chat-markdown-user tbody td { @apply border-white/10; }
+}

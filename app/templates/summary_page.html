@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <div class="title">{{ title }}</div>
+
+    <div class="summary" style="margin-top:20px; font-size:18px; line-height:1.7;">
+        {{ summary }}
+    </div>
+
+    <div style="margin-top:25px;">
+        <b>Total Matching Candidates:</b> {{ count }}
+    </div>
+</div>
+
+{% endblock %}

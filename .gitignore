@@ -1,0 +1,28 @@
+# MR Multi Model Ai Coder workspace data
+.mrcoder/
+
+# Python
+app/venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment / secrets
+.env
+app/.env
+
+# Node
+node_modules/
+frontend/node_modules/
+dist/
+
+# Database
+*.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

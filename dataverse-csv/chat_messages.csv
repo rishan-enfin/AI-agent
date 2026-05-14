@@ -1,0 +1,13 @@
+Session ID,Role,Content,Tool Calls,Tool Call ID,Tool Name
+"a1b2c3d4e5f6","user","Find me the best Python developers with AWS experience",,,,
+"a1b2c3d4e5f6","assistant","I'll search for candidates with Python and AWS skills. Let me look that up for you.","[{""name"":""search_candidates"",""args"":{""skills"":""Python,AWS""}}]",,
+"a1b2c3d4e5f6","tool","{""candidates"":[{""resume_id"":1,""filename"":""john_doe_resume.pdf"",""score"":9.5},{""resume_id"":4,""filename"":""maria_garcia_resume.pdf"",""score"":7.2}]}",,"call_001","search_candidates"
+"a1b2c3d4e5f6","assistant","I found 2 strong candidates with Python and AWS skills:\n\n1. **john_doe_resume.pdf** (Score: 9.5/10) — 8 years Python experience with FastAPI, Django, and AWS\n2. **maria_garcia_resume.pdf** (Score: 7.2/10) — DevOps engineer with Python and AWS expertise\n\nWould you like me to match either of them against a specific job?",,,,
+"a1b2c3d4e5f6","user","Match John to the Senior Python Backend role",,,,
+"a1b2c3d4e5f6","assistant","Matching john_doe_resume.pdf against Senior Python Backend Engineer.","[{""name"":""match_resume_to_job"",""args"":{""resume_id"":1,""job_id"":1}}]",,
+"a1b2c3d4e5f6","tool","{""match_score"":92.4,""semantic_score"":88.5,""matched_skills"":[""Python"",""FastAPI"",""Django"",""AWS"",""Docker"",""PostgreSQL""],""missing_skills"":[],""summary"":""Excellent match""}",,"call_002","match_resume_to_job"
+"a1b2c3d4e5f6","assistant","Excellent news! John Doe is a 92.4% match for Senior Python Backend Engineer.\n\n**Matched Skills (10/10):** Python, FastAPI, Django, AWS, Docker, PostgreSQL, Microservices, REST API, GitHub Actions, Jenkins\n**Missing Skills:** None\n**Verdict:** Excellent match — highly recommended. John meets all requirements with 8 years exceeding the 5-year minimum.",,,,
+"f7e8d9c0b1a2","user","Show me the dashboard stats",,,,
+"f7e8d9c0b1a2","assistant","Let me pull up the current statistics.","[{""name"":""get_dashboard_stats"",""args"":{}}]",,
+"f7e8d9c0b1a2","tool","{""total_resumes"":5,""total_jobs"":5,""unique_skills"":32,""possible_matches"":25,""unread_insights"":4}",,"call_003","get_dashboard_stats"
+"f7e8d9c0b1a2","assistant","Here are your current platform stats:\n\n- **Total Resumes:** 5\n- **Total Jobs:** 5\n- **Unique Skills:** 32\n- **Possible Matches:** 25\n- **Unread Insights:** 4\n\nYou have 4 unread proactive insights. Would you like to see them?",,,,

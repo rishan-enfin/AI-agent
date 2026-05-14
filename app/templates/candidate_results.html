@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <div class="title">{{ title }}</div>
+
+    <div class="summary">
+        {{ summary }}
+    </div>
+
+    <div style="margin-top:15px;">
+        <b>{{ count }}</b> Candidate(s) Found
+    </div>
+</div>
+
+<div class="card">
+
+<table>
+    <thead>
+        <tr>
+            <th>Resume</th>
+            <th>Score</th>
+            <th>Skills</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for row in results %}
+        <tr>
+            <td>{{ row.filename }}</td>
+            <td>{{ row.score }}</td>
+            <td>{{ row.skills[:8] | join(', ') }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+</div>
+
+{% endblock %}

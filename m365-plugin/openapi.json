@@ -1,0 +1,452 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Resume Finder API",
+    "description": "AI-powered recruitment API for searching, matching, and ranking candidates against job postings.",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://059b-103-42-196-119.ngrok-free.app",
+      "description": "Resume Matcher backend server"
+    }
+  ],
+  "paths": {
+    "/api/v1/resume/": {
+      "get": {
+        "operationId": "listResumes",
+        "summary": "List all resumes",
+        "description": "Returns all resumes/candidates in the system with their IDs, filenames, and extracted skills.",
+        "responses": {
+          "200": {
+            "description": "List of all resumes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": { "type": "integer", "description": "Total number of resumes" },
+                    "items": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/ResumeListItem" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/resume/{resume_id}": {
+      "get": {
+        "operationId": "getResumeDetails",
+        "summary": "Get resume details",
+        "description": "Returns full details of a specific resume/candidate including skills, filename, and parsed text content.",
+        "parameters": [
+          {
+            "name": "resume_id",
+            "in": "path",
+            "required": true,
+            "description": "The unique ID of the resume",
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Resume details",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ResumeResponse" }
+              }
+            }
+          },
+          "404": {
+            "description": "Resume not found"
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/": {
+      "get": {
+        "operationId": "listJobs",
+        "summary": "List all job postings",
+        "description": "Returns all job postings in the system with their IDs, titles, and required skills.",
+        "responses": {
+          "200": {
+            "description": "List of all jobs",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "count": { "type": "integer", "description": "Total number of jobs" },
+                    "items": {
+                      "type": "array",
+                      "items": { "$ref": "#/components/schemas/JobListItem" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "operationId": "getJobDetails",
+        "summary": "Get job posting details",
+        "description": "Returns full details of a specific job posting including title, description, and required skills.",
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "description": "The unique ID of the job posting",
+            "schema": { "type": "integer" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Job details",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/JobResponse" }
+              }
+            }
+          },
+          "404": {
+            "description": "Job not found"
+          }
+        }
+      }
+    },
+    "/api/v1/matcher/match": {
+      "post": {
+        "operationId": "matchResumeToJob",
+        "summary": "Match a resume against a job",
+        "description": "Calculates a detailed match score between a specific resume and job posting. Returns overall match score, semantic similarity score, matched skills, missing skills, and a summary.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/MatchRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Match result with scores and skill breakdown",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/MatchResponse" }
+              }
+            }
+          },
+          "404": {
+            "description": "Resume or job not found"
+          }
+        }
+      }
+    },
+    "/api/v1/matcher/rank": {
+      "post": {
+        "operationId": "rankCandidatesForJob",
+        "summary": "Rank candidates for a job",
+        "description": "Ranks multiple resume candidates against a specific job posting and returns them sorted by best match score. Useful for building shortlists.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/RankRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Ranked list of candidates sorted by score",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/RankResponse" }
+              }
+            }
+          },
+          "404": {
+            "description": "Job not found"
+          }
+        }
+      }
+    },
+    "/api/v1/query/": {
+      "post": {
+        "operationId": "chatWithAgent",
+        "summary": "Send a message to the AI recruitment agent",
+        "description": "Sends a natural language message to the AI recruitment agent. The agent can search candidates, match resumes, rank candidates, and provide hiring recommendations. Supports multi-turn conversations via session_id.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/AgentRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Agent response with reply and metadata",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AgentResponse" }
+              }
+            }
+          },
+          "400": {
+            "description": "Empty message"
+          }
+        }
+      }
+    },
+    "/api/v1/query/sessions": {
+      "get": {
+        "operationId": "listChatSessions",
+        "summary": "List chat sessions",
+        "description": "Returns recent chat sessions with the AI agent, ordered by most recent activity.",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Maximum number of sessions to return",
+            "schema": { "type": "integer", "default": 50 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of chat sessions",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/SessionListItem" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/query/insights": {
+      "get": {
+        "operationId": "getProactiveInsights",
+        "summary": "Get proactive matching insights",
+        "description": "Returns auto-generated insights such as new resume-to-job matches and recommendations. Filter by unread only to see new notifications.",
+        "parameters": [
+          {
+            "name": "unread_only",
+            "in": "query",
+            "required": false,
+            "description": "If true, only return unread insights",
+            "schema": { "type": "boolean", "default": false }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of proactive insights",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/InsightResponse" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ResumeListItem": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "description": "Unique resume ID" },
+          "filename": { "type": "string", "description": "Original filename of the uploaded resume" },
+          "skills": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Skills extracted from the resume"
+          }
+        },
+        "required": ["id", "filename"]
+      },
+      "ResumeResponse": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "description": "Unique resume ID" },
+          "filename": { "type": "string", "description": "Original filename" },
+          "skills": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Extracted skills"
+          },
+          "message": { "type": "string", "description": "Status message" }
+        },
+        "required": ["id", "filename", "skills", "message"]
+      },
+      "JobListItem": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "description": "Unique job ID" },
+          "title": { "type": "string", "description": "Job title" },
+          "skills": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Required skills for the job"
+          }
+        },
+        "required": ["id", "title"]
+      },
+      "JobResponse": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer", "description": "Unique job ID" },
+          "title": { "type": "string", "description": "Job title" },
+          "description": { "type": "string", "description": "Full job description" },
+          "skills": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Required skills"
+          },
+          "message": { "type": "string", "description": "Status message" }
+        },
+        "required": ["id", "title", "description", "skills", "message"]
+      },
+      "MatchRequest": {
+        "type": "object",
+        "properties": {
+          "resume_id": { "type": "integer", "description": "ID of the resume to match", "minimum": 1 },
+          "job_id": { "type": "integer", "description": "ID of the job to match against", "minimum": 1 }
+        },
+        "required": ["resume_id", "job_id"]
+      },
+      "MatchResponse": {
+        "type": "object",
+        "properties": {
+          "resume_id": { "type": "integer" },
+          "job_id": { "type": "integer" },
+          "match_score": { "type": "number", "description": "Overall match score (0-100)" },
+          "semantic_score": { "type": "number", "description": "Semantic similarity score (0-1)" },
+          "matched_skills": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Skills the candidate has that match the job"
+          },
+          "missing_skills": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Skills the job requires that the candidate lacks"
+          },
+          "summary": { "type": "string", "description": "Human-readable match summary" }
+        },
+        "required": ["resume_id", "job_id", "match_score", "semantic_score", "matched_skills", "missing_skills", "summary"]
+      },
+      "RankRequest": {
+        "type": "object",
+        "properties": {
+          "job_id": { "type": "integer", "description": "ID of the job to rank candidates against", "minimum": 1 },
+          "resume_ids": {
+            "type": "array",
+            "items": { "type": "integer" },
+            "description": "List of resume IDs to rank",
+            "minItems": 1
+          }
+        },
+        "required": ["job_id", "resume_ids"]
+      },
+      "RankResponse": {
+        "type": "object",
+        "properties": {
+          "job_id": { "type": "integer" },
+          "job_title": { "type": "string", "description": "Title of the job" },
+          "count": { "type": "integer", "description": "Number of ranked candidates" },
+          "ranked_candidates": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/RankedCandidate" },
+            "description": "Candidates sorted by best match"
+          }
+        },
+        "required": ["job_id", "job_title", "count", "ranked_candidates"]
+      },
+      "RankedCandidate": {
+        "type": "object",
+        "properties": {
+          "resume_id": { "type": "integer" },
+          "filename": { "type": "string" },
+          "score": { "type": "number", "description": "Overall match score" },
+          "skill_score": { "type": "number", "description": "Skill-based score component" },
+          "experience_score": { "type": "number", "description": "Experience-based score component" },
+          "location_score": { "type": "number", "description": "Location-based score component" }
+        },
+        "required": ["resume_id", "filename", "score"]
+      },
+      "AgentRequest": {
+        "type": "object",
+        "properties": {
+          "message": { "type": "string", "description": "Natural language message to the AI agent" },
+          "session_id": { "type": "string", "description": "Optional session ID for multi-turn conversations" }
+        },
+        "required": ["message"]
+      },
+      "AgentResponse": {
+        "type": "object",
+        "properties": {
+          "session_id": { "type": "string", "description": "Session ID for continuing the conversation" },
+          "reply": { "type": "string", "description": "Agent's natural language response" },
+          "tools_used": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "List of tools the agent used to answer"
+          }
+        },
+        "required": ["session_id", "reply"]
+      },
+      "SessionListItem": {
+        "type": "object",
+        "properties": {
+          "session_id": { "type": "string" },
+          "title": { "type": "string" },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" }
+        },
+        "required": ["session_id", "created_at", "updated_at"]
+      },
+      "InsightResponse": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "insight_type": { "type": "string" },
+          "title": { "type": "string" },
+          "content": { "type": "string" },
+          "score": { "type": "number" },
+          "resume_id": { "type": "integer" },
+          "job_id": { "type": "integer" },
+          "is_read": { "type": "boolean" },
+          "created_at": { "type": "string", "format": "date-time" }
+        },
+        "required": ["id", "insight_type", "title", "content", "is_read", "created_at"]
+      }
+    },
+    "securitySchemes": {
+      "apiKey": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "API key for authenticating requests from M365 Copilot"
+      }
+    }
+  },
+  "security": [
+    { "apiKey": [] }
+  ]
+}

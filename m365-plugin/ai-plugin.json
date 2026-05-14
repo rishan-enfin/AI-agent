@@ -1,0 +1,120 @@
+{
+  "schema_version": "v2.1",
+  "name_for_human": "Resume Finder",
+  "name_for_model": "resume_finder",
+  "description_for_human": "Search, match, and rank candidates against job postings using AI-powered resume analysis.",
+  "description_for_model": "Plugin for searching resumes and candidates by skills, experience, and location. It can match a specific resume against a job posting to get a detailed score breakdown with matched and missing skills. It can rank multiple candidates against a job and sort by best fit. It also provides proactive matching insights and supports natural language queries via an AI recruitment agent.",
+  "auth": {
+    "type": "none"
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://your-server.example.com/m365-plugin/openapi.json"
+  },
+  "logo_url": "https://your-server.example.com/static/logo.png",
+  "contact_email": "admin@example.com",
+  "legal_info_url": "https://your-server.example.com/legal",
+  "functions": [
+    {
+      "name": "listResumes",
+      "description": "List all resumes and candidates in the system with their skills.",
+      "states": {
+        "reasoning": {
+          "description": "Retrieving the full list of candidates from the talent pool.",
+          "instructions": "Call this when the user asks to see all candidates, browse resumes, or needs resume IDs for matching."
+        }
+      }
+    },
+    {
+      "name": "getResumeDetails",
+      "description": "Get full details of a specific resume by ID.",
+      "states": {
+        "reasoning": {
+          "description": "Fetching detailed information about a specific candidate.",
+          "instructions": "Call this when the user asks about a specific candidate or needs resume details for a match."
+        }
+      }
+    },
+    {
+      "name": "listJobs",
+      "description": "List all job postings with titles and required skills.",
+      "states": {
+        "reasoning": {
+          "description": "Retrieving all open job postings.",
+          "instructions": "Call this when the user wants to see available positions or needs job IDs for matching."
+        }
+      }
+    },
+    {
+      "name": "getJobDetails",
+      "description": "Get full details of a specific job posting by ID.",
+      "states": {
+        "reasoning": {
+          "description": "Fetching detailed information about a specific job posting.",
+          "instructions": "Call this when the user asks about a specific job or needs the full description and requirements."
+        }
+      }
+    },
+    {
+      "name": "matchResumeToJob",
+      "description": "Calculate a detailed match score between a resume and a job posting. Returns match score, semantic score, matched skills, missing skills, and a summary.",
+      "states": {
+        "reasoning": {
+          "description": "Analyzing how well a candidate matches a specific job.",
+          "instructions": "Call this when the user asks to match or compare a candidate against a job. Requires both resume_id and job_id."
+        }
+      }
+    },
+    {
+      "name": "rankCandidatesForJob",
+      "description": "Rank multiple candidates against a job posting, sorted by best match score. Great for building shortlists.",
+      "states": {
+        "reasoning": {
+          "description": "Ranking candidates to find the best fit for a position.",
+          "instructions": "Call this when the user wants to compare multiple candidates, build a shortlist, or find the best match for a role. Requires job_id and an array of resume_ids."
+        }
+      }
+    },
+    {
+      "name": "chatWithAgent",
+      "description": "Send a natural language message to the AI recruitment agent for complex multi-step queries.",
+      "states": {
+        "reasoning": {
+          "description": "Consulting the AI recruitment agent for a complex request.",
+          "instructions": "Call this for complex queries that require multiple steps, like 'find the best Python developer for the senior role' or 'build a shortlist for job #3'. The agent orchestrates multiple tools internally."
+        }
+      }
+    },
+    {
+      "name": "getProactiveInsights",
+      "description": "Get auto-generated matching insights and recommendations.",
+      "states": {
+        "reasoning": {
+          "description": "Checking for new matching insights and recommendations.",
+          "instructions": "Call this when the user asks about new matches, notifications, or wants to see what the system has found automatically."
+        }
+      }
+    }
+  ],
+  "runtimes": [
+    {
+      "type": "OpenApi",
+      "auth": {
+        "type": "None"
+      },
+      "spec": {
+        "url": "https://your-server.example.com/m365-plugin/openapi.json"
+      },
+      "run_for_functions": [
+        "listResumes",
+        "getResumeDetails",
+        "listJobs",
+        "getJobDetails",
+        "matchResumeToJob",
+        "rankCandidatesForJob",
+        "chatWithAgent",
+        "getProactiveInsights"
+      ]
+    }
+  ]
+}

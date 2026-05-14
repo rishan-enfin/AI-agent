@@ -1,0 +1,9 @@
+Category,Full Content,Relevance Score,Last Accessed,User ID
+"preference","Prefers candidates with at least 5 years of experience for senior roles",1.0,"2026-05-13T10:00:00Z","user_001"
+"preference","Values AWS certification as a strong differentiator for cloud roles",0.9,"2026-05-12T14:30:00Z","user_001"
+"fact","Engineering team is based in San Francisco and Bangalore offices",1.0,"2026-05-13T09:00:00Z","user_001"
+"fact","Company is migrating from on-prem to AWS cloud — cloud skills are top priority for Q3 hiring",0.95,"2026-05-11T16:00:00Z","user_001"
+"pattern","Frequently searches for Python + AWS + Docker combination for backend roles",0.85,"2026-05-10T11:00:00Z","user_001"
+"pattern","Usually ranks candidates for the same 3 open positions each week: Senior Python, ML Engineer, DevOps",0.8,"2026-05-09T13:00:00Z","user_001"
+"preference","Prefers concise match summaries with bullet points over long paragraphs",0.7,"2026-05-08T10:00:00Z","user_002"
+"fact","Hiring for a new data science team — need 4 ML engineers by end of June 2026",0.9,"2026-05-13T08:00:00Z","user_002"

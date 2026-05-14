@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <div class="title">{{ title }}</div>
+
+    <div class="summary">
+        {{ summary }}
+    </div>
+
+    <div style="margin-top:30px;" class="metric">
+        {{ count }}
+    </div>
+
+    <div style="margin-top:10px; color:#666;">
+        Candidate(s) Found
+    </div>
+</div>
+
+{% endblock %}
